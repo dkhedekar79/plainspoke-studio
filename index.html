@@ -1,0 +1,993 @@
+<!doctype html>
+<!--
+  PLACEHOLDERS: find and replace these before going live:
+    alteranatedaiwik@gmail.com              your email, e.g. hello@plainspoke.co.uk
+    https://www.paypal.com/ncp/payment/7HANWD6VEUY4Y       Stripe payment link for the £250 Website Sprint deposit
+    https://www.paypal.com/ncp/payment/CWATYA36MX8TQ  Stripe payment link for the £149 Christmas & New Year design pack
+  Booking link (already set): https://calendly.com/alteranatedaiwik/30min (free 30-minute call)
+
+  While a placeholder is still in place, the small script at the bottom of the page handles it:
+    - "Pay your £250 deposit" stays hidden
+    - "Order the design pack" sends people to the booking link instead
+    - email links stay hidden
+  Once you replace a placeholder with a real value, the link shows and works as normal.
+  Prices live in the "Pricing" and "Design pack" sections; search for "£" to change them.
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plainspoke Studio | Websites live in 48 hours for UK local businesses</title>
+<meta name="description" content="A new mobile website for your local business, live in 48 hours. See your homepage before you pay anything. £495 founding-client price.">
+<meta property="og:title" content="Plainspoke Studio | Website Sprint">
+<meta property="og:description" content="A new mobile website for your local business, live in 48 hours. See your homepage before you pay anything.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3D7BE0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232447C4'/%3E%3Cpath d='M9 10.5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-8l-4.5 3.5v-3.5H9a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Sky palette: cool neutrals, one cobalt accent */
+    --page: #D4E6FD;          /* pale sky, the page itself */
+    --page-2: #E4EFFE;
+    --card: #FFFFFF;
+    --ink: #11141B;
+    --ink-2: #3D4452;
+    --muted: #5E6573;
+    --line: #E2E5EA;
+    --brand: #2447C4;         /* cobalt, the only accent */
+    --brand-soft: #EEF2FD;
+    --ok: #2F9E62;
+    --navy: #16265E;
+    --sky-deep: linear-gradient(155deg, #16265E 0%, #2447C4 46%, #4F7FEA 100%);
+    --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --r-card: 20px;
+    --r-panel: 28px;
+    --r-tile: 14px;
+    --shadow-card: 0 0 0 1px rgba(22, 38, 94, 0.06), 0 1px 2px rgba(22, 38, 94, 0.05), 0 12px 30px -18px rgba(22, 38, 94, 0.28);
+    --shadow-float: 0 0 0 1px rgba(22, 38, 94, 0.06), 0 14px 34px -14px rgba(22, 38, 94, 0.32), 0 2px 6px rgba(22, 38, 94, 0.06);
+    --gutter: 16px;
+    --max: 1120px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 400 16px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  [hidden] { display: none !important; }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3, h4 { font-weight: 600; margin: 0; letter-spacing: -0.02em; }
+  p { margin: 0; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ---------- Buttons: glass cobalt pill, clear pill, quiet link ---------- */
+  .btn {
+    position: relative; isolation: isolate;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 0 22px;
+    border: 0; border-radius: 999px;
+    font: 500 15.5px/1 var(--sans); letter-spacing: -0.005em; text-decoration: none; white-space: nowrap;
+    cursor: pointer;
+    transition: transform 160ms var(--ease), box-shadow 220ms ease, filter 160ms ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn .arrow { width: 16px; height: 16px; transition: transform 160ms var(--ease); }
+  .btn:hover .arrow { transform: translateX(3px); }
+  .btn-glass {
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(16, 32, 90, 0.4);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.1) 46%, rgba(255,255,255,0) 52%, rgba(255,255,255,0.06) 100%),
+      linear-gradient(180deg, hsl(227 82% 66%) 0%, hsl(226 78% 52%) 52%, hsl(226 74% 42%) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.7),
+      inset 0 -10px 18px -10px rgba(255,255,255,0.4),
+      inset 0 0 0 1px rgba(255,255,255,0.12),
+      0 1px 2px rgba(20, 36, 90, 0.25),
+      0 14px 28px -14px rgba(20, 52, 180, 0.55);
+  }
+  .btn-glass:hover {
+    filter: brightness(1.06) saturate(1.05);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.8),
+      inset 0 -12px 20px -10px rgba(255,255,255,0.5),
+      inset 0 0 0 1px rgba(255,255,255,0.16),
+      0 1px 2px rgba(20, 36, 90, 0.28),
+      0 20px 36px -16px rgba(20, 52, 180, 0.6);
+  }
+  .btn-clear {
+    color: var(--ink);
+    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 55%, rgba(222,230,252,0.8) 100%);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 0 0 1px rgba(150, 170, 225, 0.55),
+      inset 0 -8px 16px -10px rgba(110, 140, 240, 0.4),
+      0 1px 2px rgba(20, 36, 90, 0.06),
+      0 12px 26px -16px rgba(30, 60, 160, 0.4);
+  }
+  .btn-clear:hover { transform: translateY(-1px); }
+  .btn-link {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 10px;
+    font: 500 15.5px/1 var(--sans); text-decoration: none; color: inherit;
+  }
+  .btn-link svg { width: 14px; height: 14px; transition: transform 160ms var(--ease); }
+  .btn-link:hover svg { transform: translateY(2px); }
+  a:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 999px; }
+  .on-sky a:focus-visible, .on-sky .btn:focus-visible { outline-color: #fff; }
+
+  /* ---------- Hero: the sky ---------- */
+  .hero {
+    position: relative; overflow: hidden; color: #fff;
+    background: linear-gradient(180deg, #3A76DD 0%, #4F8DEB 30%, #78AEF6 58%, #ADD0FB 80%, var(--page) 100%);
+    padding-bottom: 8px;
+  }
+  .clouds { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .clouds span {
+    position: absolute; border-radius: 50%; background: #fff; filter: blur(22px); opacity: 0.85;
+  }
+  .clouds .c1 { width: 360px; height: 120px; left: -120px; top: 58%; }
+  .clouds .c2 { width: 260px; height: 90px; left: 40px; top: 66%; opacity: .7; }
+  .clouds .c3 { width: 420px; height: 130px; right: -160px; top: 54%; }
+  .clouds .c4 { width: 240px; height: 80px; right: 60px; top: 68%; opacity: .65; }
+  .clouds .c5 { width: 520px; height: 70px; left: 20%; top: 22%; opacity: .16; filter: blur(30px); }
+  .clouds .c6 { width: 300px; height: 40px; right: 4%; top: 9%; opacity: .14; filter: blur(22px); }
+  @keyframes drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(28px,0,0); } }
+  .clouds .c1, .clouds .c3, .clouds .c5 { animation: drift 18s ease-in-out infinite alternate; }
+
+  .site-header { position: relative; z-index: 3; padding: 16px 0; }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 17px/1 var(--sans); letter-spacing: -0.02em; }
+  .logo-mark { width: 30px; height: 30px; flex: none; }
+  .nav { display: none; gap: 28px; font-size: 14.5px; font-weight: 500; }
+  .nav a { text-decoration: none; opacity: 0.9; }
+  .nav a:hover { opacity: 1; }
+  .site-header .btn { min-height: 40px; padding: 0 16px; font-size: 14.5px; }
+
+  .hero-copy { position: relative; z-index: 2; text-align: center; padding-top: 44px; }
+  .hero h1 {
+    font-size: clamp(40px, 10.4vw, 76px); line-height: 0.98; letter-spacing: -0.04em;
+    max-width: 12em; margin: 0 auto; text-wrap: balance;
+    text-shadow: 0 2px 24px rgba(20, 50, 140, 0.18);
+  }
+  .hero h1 .soft { display: block; color: rgba(255,255,255,0.62); margin-top: 0.08em; }
+  .lede {
+    margin: 22px auto 0; max-width: 37ch; font-size: 17.5px; line-height: 1.55; color: rgba(255,255,255,0.9);
+  }
+  .lede b { color: #fff; font-weight: 600; }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; margin-top: 28px; }
+  .checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 16px; font-size: 13.5px; color: rgba(255,255,255,0.86); }
+  .checks span { display: inline-flex; align-items: center; gap: 6px; }
+  .checks svg { width: 14px; height: 14px; color: #A6F0C6; }
+  .hero-pack { margin-top: 10px; font-size: 13.5px; color: rgba(255,255,255,0.86); }
+  .hero-pack a { color: #fff; font-weight: 500; text-underline-offset: 3px; }
+
+  /* Phone on a deep-sky stage */
+  .stage-wrap { position: relative; z-index: 2; margin-top: 44px; }
+  .stage {
+    position: relative; overflow: hidden; isolation: isolate;
+    max-width: 760px; margin: 0 auto; padding: 32px 16px 0;
+    border-radius: var(--r-panel) var(--r-panel) 0 0;
+    background:
+      radial-gradient(80% 90% at 100% 110%, rgba(251, 227, 208, 0.55) 0%, rgba(251, 227, 208, 0) 60%),
+      var(--sky-deep);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12), 0 30px 60px -30px rgba(14, 30, 100, 0.6);
+  }
+  .stage::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,0.22) 1.1px, transparent 1.5px); background-size: 20px 20px;
+    -webkit-mask-image: linear-gradient(180deg, #000, rgba(0,0,0,0.3)); mask-image: linear-gradient(180deg, #000, rgba(0,0,0,0.3));
+  }
+  .phone {
+    width: 100%; max-width: 300px; margin: 0 auto;
+    background: #0E1324; border-radius: 36px 36px 0 0; padding: 10px 10px 0;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.14), 0 24px 50px -20px rgba(6, 12, 60, 0.7);
+  }
+  .screen { background: #fff; border-radius: 28px 28px 0 0; overflow: hidden; color: #1d2420; font-family: var(--sans); }
+  .s-bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #eef0f3; font-size: 13px; }
+  .s-bar b { font-size: 14.5px; letter-spacing: -0.02em; }
+  .s-burger { width: 18px; height: 10px; border-top: 2px solid #1d2420; border-bottom: 2px solid #1d2420; }
+  .s-hero { padding: 20px 16px 18px; background: #F1F4F0; }
+  .s-hero small { font-size: 11px; color: #5b6660; }
+  .s-hero h4 { font-size: 22px; line-height: 1.1; margin: 6px 0 9px; letter-spacing: -0.03em; }
+  .s-hero p { font-size: 12.5px; line-height: 1.45; color: #47524c; }
+  .s-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .s-btns span { display: block; text-align: center; font-size: 12.5px; font-weight: 600; padding: 11px 0; border-radius: 999px; }
+  .s-call { background: #1F5C45; color: #fff; }
+  .s-wa { background: #fff; box-shadow: inset 0 0 0 1.5px #1F5C45; color: #1F5C45; }
+  .s-list { padding: 12px 16px 6px; font-size: 12.5px; }
+  .s-list div { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #eef0f3; }
+  .s-list div span:last-child { color: #5b6660; }
+  .s-form { padding: 12px 16px 18px; }
+  .s-form p { font-size: 12.5px; font-weight: 600; margin-bottom: 8px; }
+  .s-field { height: 28px; border: 1px solid #dfe2e6; border-radius: 8px; margin-bottom: 7px; }
+  .s-submit { height: 32px; border-radius: 999px; background: #1d2420; }
+  .chip {
+    position: absolute; z-index: 2; display: none; align-items: center; gap: 8px;
+    padding: 9px 14px 9px 10px; border-radius: 999px; background: #fff; color: var(--ink);
+    font-size: 13px; font-weight: 500; box-shadow: var(--shadow-float);
+  }
+  .chip i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); }
+  .chip i svg { width: 13px; height: 13px; }
+  .chip-a { left: 6%; top: 30%; }
+  .chip-b { right: 6%; top: 52%; }
+  .caption { text-align: center; font-size: 12.5px; color: var(--muted); padding: 12px 0 0; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 72px 0; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; color: var(--brand); margin-bottom: 14px; }
+  .eyebrow small { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .h2 { font-size: clamp(30px, 7.4vw, 46px); line-height: 1.04; letter-spacing: -0.035em; }
+  .h2 .accent { color: var(--brand); }
+  .sub { margin-top: 14px; color: var(--ink-2); font-size: 17px; max-width: 52ch; }
+  .sec-head { margin-bottom: 36px; }
+  .sec-head.center { text-align: center; }
+  .sec-head.center .sub { margin-left: auto; margin-right: auto; }
+
+  .card { background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-card); }
+
+  /* Icon tile */
+  .tile { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); flex: none; }
+  .tile svg { width: 22px; height: 22px; }
+
+  /* Promise row */
+  .promise { padding: 40px 0 8px; }
+  .promise-grid { display: grid; gap: 12px; }
+  .promise .card { padding: 22px 22px 22px; display: grid; grid-template-columns: 40px 1fr; gap: 4px 16px; align-items: start; }
+  .promise .tile { grid-row: span 2; }
+  .promise h3 { font-size: 17px; letter-spacing: -0.02em; line-height: 1.3; }
+  .promise p { color: var(--muted); font-size: 15px; line-height: 1.5; }
+
+  /* Who it's for */
+  .who-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .who-list li { padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,0.85); box-shadow: inset 0 0 0 1px rgba(36, 71, 196, 0.12); font-size: 15px; font-weight: 500; }
+  .who-fit { display: grid; gap: 12px; margin-top: 28px; }
+  .fit { padding: 26px 24px; }
+  .fit h3 { font-size: 19px; margin-bottom: 14px; letter-spacing: -0.02em; }
+  .fit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .fit li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
+  .fit li svg { width: 18px; height: 18px; margin-top: 2px; }
+  .fit.yes li svg { color: var(--ok); }
+  .fit.no li svg { color: #A0A6B2; }
+
+  /* What you get: deep-sky bento */
+  .bento { display: grid; gap: 12px; }
+  .bcard {
+    position: relative; overflow: hidden; isolation: isolate; color: #fff;
+    border-radius: var(--r-card); padding: 26px 24px 26px;
+    background:
+      radial-gradient(70% 90% at -5% -10%, rgba(14, 24, 72, 0.75) 0%, rgba(14, 24, 72, 0) 60%),
+      linear-gradient(160deg, #1D3AA8 0%, #2652CF 55%, #3B6EE6 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1), 0 22px 44px -30px rgba(10, 18, 60, 0.75);
+    display: flex; flex-direction: column;
+  }
+  .bcard::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,0.18) 1px, transparent 1.4px); background-size: 20px 20px;
+    -webkit-mask-image: linear-gradient(200deg, #000, transparent 70%); mask-image: linear-gradient(200deg, #000, transparent 70%);
+  }
+  .bcard .bicon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: rgba(255,255,255,0.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2); margin-bottom: 18px; }
+  .bcard .bicon svg { width: 22px; height: 22px; }
+  .bcard p.lbl { font-family: var(--mono); font-size: 12px; line-height: 1.4; color: rgba(255,255,255,0.6); margin: 0 0 6px; }
+  .bcard h3 { font-size: 20px; line-height: 1.2; letter-spacing: -0.025em; }
+  .bcard p { margin-top: 8px; color: rgba(255,255,255,0.8); font-size: 15px; line-height: 1.55; }
+  .bcard .mini { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .bcard .mini span { font-size: 12.5px; font-weight: 500; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,0.95); color: var(--navy); }
+
+  /* How it works: Step N of 3 rows */
+  .steps { display: grid; gap: 56px; }
+  .step { display: grid; gap: 28px; align-items: center; }
+  .step-copy .eyebrow { color: var(--brand); }
+  .step-copy .h3 { font-size: clamp(28px, 6.4vw, 38px); line-height: 1.05; letter-spacing: -0.035em; }
+  .step-copy .rule { height: 1px; background: rgba(36, 71, 196, 0.16); margin: 22px 0 18px; }
+  .step-copy p { color: var(--ink-2); font-size: 16.5px; max-width: 44ch; }
+  .when { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; padding: 6px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(36,71,196,0.14); color: var(--brand); font-size: 13.5px; font-weight: 500; }
+  .when svg { width: 14px; height: 14px; }
+  .step-visual {
+    position: relative; overflow: hidden; isolation: isolate;
+    border-radius: var(--r-panel); padding: 28px 20px; min-height: 240px;
+    display: grid; place-items: center;
+    background:
+      radial-gradient(80% 90% at 100% 110%, rgba(251, 227, 208, 0.6) 0%, rgba(251, 227, 208, 0) 60%),
+      var(--sky-deep);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12), 0 26px 50px -30px rgba(14, 30, 100, 0.6);
+  }
+  .step-visual::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,0.2) 1.1px, transparent 1.5px); background-size: 20px 20px;
+    -webkit-mask-image: linear-gradient(180deg, #000, rgba(0,0,0,0.25)); mask-image: linear-gradient(180deg, #000, rgba(0,0,0,0.25));
+  }
+  .ui { width: 100%; max-width: 360px; background: #fff; border-radius: 18px; padding: 18px; color: var(--ink); box-shadow: 0 2px 4px rgba(6,12,60,.25), 0 24px 40px -16px rgba(6,12,60,.55); }
+  .ui-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; font-weight: 600; }
+  .ui-head small { font-weight: 500; color: var(--muted); font-size: 12px; }
+  .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .slots span { text-align: center; padding: 10px 0; border-radius: 10px; font-size: 13px; font-weight: 500; box-shadow: inset 0 0 0 1px var(--line); font-variant-numeric: tabular-nums; }
+  .slots span.on { background: var(--brand); color: #fff; box-shadow: none; }
+  .ui-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+  .ui-row:first-of-type { border-top: 0; }
+  .ui-row .dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #E7F5EC; color: var(--ok); flex: none; }
+  .ui-row .dot svg { width: 12px; height: 12px; }
+  .ui-row b { font-weight: 500; }
+  .ui-row em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--muted); }
+  .url { margin-top: 12px; display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; background: #F3F5F8; font-family: var(--mono); font-size: 12px; color: var(--ink-2); overflow: hidden; white-space: nowrap; }
+  .url svg { width: 13px; height: 13px; flex: none; color: var(--muted); }
+  .preview-lines { margin-top: 12px; display: grid; gap: 7px; }
+  .preview-lines i { display: block; height: 8px; border-radius: 4px; background: #E9ECF1; }
+  .preview-lines i:nth-child(1) { width: 70%; height: 12px; background: #D9DEE7; }
+  .preview-lines i:nth-child(2) { width: 92%; }
+  .preview-lines i:nth-child(3) { width: 80%; }
+  .ui-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .ui-actions span { font-size: 12.5px; font-weight: 500; padding: 8px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
+  .ui-actions span.go { background: var(--brand); color: #fff; box-shadow: none; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--ok); }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  /* Pricing */
+  .price-grid { display: grid; gap: 12px; align-items: start; }
+  .price-card { padding: 30px 24px; }
+  .tag { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-size: 12.5px; font-weight: 500; }
+  .price-card h3 { font-size: 24px; margin-top: 14px; letter-spacing: -0.03em; }
+  .price-row { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 4px; flex-wrap: wrap; }
+  .price { font-size: 60px; font-weight: 600; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+  .was { font-size: 18px; color: var(--muted); text-decoration: line-through; }
+  .price-sub { color: var(--muted); font-size: 15px; }
+  .price-split { margin: 22px 0; padding: 4px 16px; border-radius: var(--r-tile); background: #F5F7FB; display: grid; font-size: 15px; }
+  .price-split div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; }
+  .price-split div + div { border-top: 1px solid var(--line); }
+  .price-split div span:first-child { color: var(--ink-2); }
+  .price-split div span:last-child { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ticks { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 11px; font-size: 15.5px; }
+  .ticks li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; }
+  .ticks svg { width: 18px; height: 18px; margin-top: 3px; color: var(--brand); }
+  .price-card .btn { width: 100%; }
+  .deposit-link { margin-top: 14px; text-align: center; font-size: 14.5px; color: var(--muted); }
+  .deposit-link a { color: var(--brand); font-weight: 500; text-underline-offset: 3px; }
+  .side { display: grid; gap: 12px; }
+  .addon { padding: 26px 24px; }
+  .addon h3 { font-size: 19px; letter-spacing: -0.02em; }
+  .addon .price-row { margin: 10px 0 12px; }
+  .addon .price { font-size: 40px; }
+  .addon p { color: var(--ink-2); font-size: 15.5px; }
+  .addon p + p { margin-top: 10px; color: var(--muted); }
+  .honest { padding: 24px; }
+  .honest h3 { font-size: 17px; margin-bottom: 6px; letter-spacing: -0.02em; }
+  .honest p { color: var(--ink-2); font-size: 15.5px; }
+
+  /* Design pack */
+  .pack-grid { display: grid; gap: 28px; }
+  .pack-intro .sub { max-width: 44ch; }
+  .pack-intro .price-row { margin: 26px 0 0; }
+  .pack-intro .price { font-size: 52px; }
+  .pack-intro .hero-actions { justify-content: flex-start; margin-top: 24px; }
+  .note { margin-top: 16px; font-size: 14px; color: var(--muted); max-width: 46ch; }
+  .pack-list { list-style: none; margin: 0; padding: 8px 22px; counter-reset: pack; }
+  .pack-list li { counter-increment: pack; display: grid; grid-template-columns: 36px 1fr; gap: 2px 12px; padding: 18px 0; }
+  .pack-list li + li { border-top: 1px solid var(--line); }
+  .pack-list li::before { content: "0" counter(pack); grid-row: span 2; font-family: var(--mono); font-size: 13px; color: var(--brand); padding-top: 3px; }
+  .pack-list h3 { font-size: 17px; letter-spacing: -0.02em; line-height: 1.35; }
+  .pack-list p { color: var(--muted); font-size: 15px; line-height: 1.5; }
+
+  /* FAQ */
+  .faq-list { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+  details { background: #fff; border-radius: 24px; box-shadow: var(--shadow-card); transition: box-shadow 200ms ease; }
+  details:hover { box-shadow: 0 0 0 1px rgba(36,71,196,0.16), 0 12px 30px -18px rgba(22,38,94,0.32); }
+  summary {
+    list-style: none; cursor: pointer; display: grid; grid-template-columns: 18px 1fr; gap: 14px; align-items: center;
+    padding: 17px 22px; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary .pm { position: relative; width: 14px; height: 14px; }
+  summary .pm::before, summary .pm::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform 240ms var(--ease); }
+  summary .pm::after { transform: rotate(90deg); }
+  details[open] summary .pm::after { transform: rotate(0deg); }
+  details .answer { padding: 0 22px 20px 54px; color: var(--ink-2); font-size: 15.5px; max-width: 66ch; }
+  details .answer p + p, details .answer p + ul, details .answer ul + p { margin-top: 10px; }
+  details .answer ul { margin: 0; padding-left: 18px; }
+  details .answer li + li { margin-top: 4px; }
+
+  /* Booking card + William */
+  .book { max-width: 760px; margin: 28px auto 0; display: flex; align-items: center; gap: 16px; padding: 18px 18px 18px 20px; text-decoration: none; transition: transform 200ms var(--ease), box-shadow 200ms ease; }
+  .book:hover { transform: translateY(-2px); box-shadow: var(--shadow-float); }
+  .book h3 { font-size: 16px; letter-spacing: -0.015em; }
+  .book p { font-size: 14px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+  .book .go { margin-left: auto; flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line); }
+  .book .go svg { width: 16px; height: 16px; transition: transform 160ms var(--ease); }
+  .book:hover .go svg { transform: translateX(2px); }
+
+  .about { padding: 0 0 24px; }
+  .about-card { max-width: 760px; margin: 0 auto; padding: 28px 24px; display: grid; gap: 14px; }
+  .about-top { display: flex; align-items: center; gap: 14px; }
+  .avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--sky-deep); color: #fff; font-weight: 600; font-size: 19px; flex: none; }
+  .about-card h2 { font-size: 22px; letter-spacing: -0.03em; line-height: 1.2; }
+  .about-card .who { font-size: 13.5px; color: var(--muted); }
+  .about-card p.body { color: var(--ink-2); font-size: 16px; }
+
+  /* Final CTA over a soft horizon */
+  .final { position: relative; overflow: hidden; text-align: center; padding: 88px 0 0; }
+  .final h2 { color: var(--navy); font-size: clamp(32px, 8vw, 54px); line-height: 1.04; letter-spacing: -0.04em; max-width: 14ch; margin: 0 auto; }
+  .final .sub { color: #34405E; margin-left: auto; margin-right: auto; max-width: 44ch; }
+  .final .hero-actions { margin-top: 28px; }
+  .final .tiny { margin-top: 14px; font-size: 13px; color: #4A5675; }
+  .horizon { position: relative; height: 220px; margin-top: 40px; }
+  .horizon svg { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: max(100%, 900px); height: 100%; }
+  .final .clouds span { background: #fff; opacity: .7; }
+  .final .clouds .f1 { width: 300px; height: 70px; left: -80px; top: 30%; }
+  .final .clouds .f2 { width: 340px; height: 80px; right: -120px; top: 18%; }
+  .final .clouds .f3 { width: 220px; height: 50px; right: 18%; top: 62%; opacity: .6; }
+
+  /* Footer */
+  footer { background: var(--page-2); padding: 40px 0 36px; font-size: 14.5px; color: var(--muted); }
+  .foot { display: grid; gap: 28px; }
+  .foot .logo { color: var(--ink); }
+  .foot-blurb { margin-top: 12px; max-width: 34ch; }
+  .foot-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .foot-cols h4 { font-size: 13.5px; color: var(--ink); margin-bottom: 10px; letter-spacing: -0.01em; }
+  .foot-cols a { display: block; text-decoration: none; padding: 4px 0; color: var(--ink-2); }
+  .foot-cols a:hover { color: var(--brand); }
+  .foot-base { margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(36,71,196,0.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; }
+
+  /* Reveal (only when JS is on) */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 640ms var(--ease), transform 720ms var(--ease); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Tablet up ---------- */
+  @media (min-width: 760px) {
+    :root { --gutter: 32px; }
+    .nav { display: flex; }
+    .hero-copy { padding-top: 76px; }
+    .lede { font-size: 19px; max-width: 44ch; }
+    .stage { padding: 40px 24px 0; }
+    .chip { display: inline-flex; }
+    section { padding: 104px 0; }
+    .promise { padding: 56px 0 0; }
+    .promise-grid { grid-template-columns: repeat(3, 1fr); }
+    .who-fit { grid-template-columns: 1fr 1fr; }
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .bcard { min-height: 220px; }
+    .bcard.wide { grid-column: span 2; }
+    .step { grid-template-columns: 1fr 1.1fr; gap: 56px; }
+    .step.flip .step-copy { order: 2; }
+    .step-visual { min-height: 320px; }
+    .price-grid { grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    .price-card { padding: 38px 36px; }
+    .pack-grid { grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .about-card { padding: 32px 36px; }
+    .horizon { height: 280px; }
+    .foot { grid-template-columns: 1.2fr 2fr; }
+    .foot-cols { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 1040px) {
+    .bento { grid-template-columns: repeat(3, 1fr); }
+    .bcard.full { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 28px; min-height: 0; }
+    .bcard.full .bicon { margin-bottom: 0; }
+    .bcard.full > div:not(.mini) { flex: 1 1 auto; min-width: 0; }
+    .bcard.full .mini { margin-top: 0; margin-left: auto; flex: none; flex-wrap: nowrap; }
+    .steps { gap: 96px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 18 18"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4.5h3l1.5 4-2 1.3a10 10 0 0 0 6.7 6.7l1.3-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A15.5 15.5 0 0 1 3.5 6.1 1.5 1.5 0 0 1 5 4.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-form" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h4.5"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.3 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.3-3.5-8.5s1-5.9 3.5-8.5z"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g></symbol>
+    <symbol id="i-chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<main>
+<!-- ============ Hero ============ -->
+<div class="hero on-sky" id="top">
+  <div class="clouds" aria-hidden="true"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span><span class="c5"></span><span class="c6"></span></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="Plainspoke Studio, home">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M9 10.5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-8l-4.5 3.5v-3.5H9a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z" fill="#2447C4"/></svg>
+        Plainspoke Studio
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#included">What you get</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#design-pack">Design pack</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <a class="btn btn-glass" href="https://calendly.com/alteranatedaiwik/30min">Book a free call <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </header>
+
+  <div class="wrap hero-copy">
+    <h1 id="hero-title">Your new website, live in 48&nbsp;hours. <span class="soft">See it before you pay.</span></h1>
+    <p class="lede">A fast mobile site that gets you <b>calls, WhatsApps and bookings</b>, plus a tidy Google profile. You see your homepage before you pay a penny.</p>
+    <div class="hero-actions">
+      <a class="btn btn-glass" href="https://calendly.com/alteranatedaiwik/30min">Book a free 30-min call <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn-link" href="#pricing">See the price <svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+    </div>
+    <div class="checks">
+      <span><svg aria-hidden="true"><use href="#i-check"/></svg>£495 founding-client price (normally £995)</span>
+      <span><svg aria-hidden="true"><use href="#i-check"/></svg>No contract</span>
+    </div>
+    <p class="hero-pack">Just need festive graphics? <a href="#design-pack">See the £149 design pack</a>.</p>
+  </div>
+
+  <div class="wrap stage-wrap">
+    <figure class="stage" aria-label="Illustrative example of a homepage on a phone" style="margin-bottom:0">
+      <span class="chip chip-a" aria-hidden="true"><i><svg><use href="#i-call"/></svg></i>One-tap calling</span>
+      <span class="chip chip-b" aria-hidden="true"><i><svg><use href="#i-form"/></svg></i>Quote requests to your inbox</span>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="s-bar"><b>Example Plumbing</b><span class="s-burger"></span></div>
+          <div class="s-hero">
+            <small>Boilers, leaks and bathrooms</small>
+            <h4>Local plumber, same-week visits</h4>
+            <p>Fixed quotes before we start. Covering your town and nearby villages.</p>
+            <div class="s-btns"><span class="s-call">Call now</span><span class="s-wa">WhatsApp</span></div>
+          </div>
+          <div class="s-list">
+            <div><span>Boiler service</span><span>from £80</span></div>
+            <div><span>Leak repair</span><span>from £65</span></div>
+            <div><span>Bathroom fit</span><span>Free quote</span></div>
+          </div>
+          <div class="s-form">
+            <p>Request a quote</p>
+            <div class="s-field"></div>
+            <div class="s-field"></div>
+            <div class="s-submit"></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+    <p class="caption">Illustrative example, not a real client.</p>
+  </div>
+</div>
+
+  <!-- ============ Promise ============ -->
+  <div class="promise">
+    <div class="wrap promise-grid">
+      <div class="card reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-eye"/></svg></span><h3>Preview first</h3><p>I build your homepage before you pay anything. Don't like it? Walk away.</p></div>
+      <div class="card reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><h3>Live in 48 hours</h3><p>Or your £250 deposit back. The clock starts once I have your details.</p></div>
+      <div class="card reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-key"/></svg></span><h3>Yours to keep</h3><p>You own the site and the domain. No lock-in, no monthly fee unless you want one.</p></div>
+    </div>
+  </div>
+
+  <!-- ============ Who it's for ============ -->
+  <section id="who" aria-labelledby="who-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2" id="who-title">Built for owner-run <span class="accent">local businesses.</span></h2>
+        <p class="sub">If most of your work comes from people nearby searching on their phone, this is for you.</p>
+      </div>
+      <ul class="who-list reveal">
+        <li>Plumbers</li><li>Electricians</li><li>Roofers</li><li>Builders</li><li>Salons</li><li>Barbers</li>
+        <li>Cafés</li><li>Takeaways</li><li>Cleaners</li><li>Dog groomers</li><li>Personal trainers</li><li>Driving instructors</li>
+      </ul>
+      <div class="who-fit">
+        <div class="card fit yes reveal">
+          <h3>A good fit if</h3>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>You have no website, or one that is slow or awkward on a phone</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>You get good reviews but customers still can't find your prices or number</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>You want enquiries before the January rush, not in March</span></li>
+          </ul>
+        </div>
+        <div class="card fit no reveal">
+          <h3>Not the right fit if</h3>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-cross"/></svg><span>You need an online shop with hundreds of products</span></li>
+            <li><svg aria-hidden="true"><use href="#i-cross"/></svg><span>You need logins, custom software or app features</span></li>
+            <li><svg aria-hidden="true"><use href="#i-cross"/></svg><span>You want a big agency with account managers</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ What you get ============ -->
+  <section id="included" aria-labelledby="get-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <h2 class="h2" id="get-title">What you get. <span class="accent">Everything, in one go.</span></h2>
+        <p class="sub">Everything a local business needs to turn a Google search into a phone call.</p>
+      </div>
+      <div class="bento">
+        <div class="bcard wide reveal">
+          <span class="bicon"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
+          <p class="lbl">01</p>
+          <h3>A mobile-first website</h3>
+          <p>Up to 5 sections or pages: home, services and prices, about, reviews, contact. Fast to load on 4G and easy to read with one thumb.</p>
+          <div class="mini" aria-hidden="true"><span>Home</span><span>Services &amp; prices</span><span>About</span><span>Reviews</span><span>Contact</span></div>
+        </div>
+        <div class="bcard reveal">
+          <span class="bicon"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
+          <p class="lbl">02</p>
+          <h3>Google Business Profile tune-up</h3>
+          <p>Categories, services, opening hours, photos and description set up properly, so you show up on Maps for the right searches.</p>
+        </div>
+        <div class="bcard reveal">
+          <span class="bicon"><svg aria-hidden="true"><use href="#i-call"/></svg></span>
+          <p class="lbl">03</p>
+          <h3>Click-to-call and WhatsApp</h3>
+          <p>One tap from any page to ring you or start a WhatsApp chat. No hunting for a number.</p>
+        </div>
+        <div class="bcard reveal">
+          <span class="bicon"><svg aria-hidden="true"><use href="#i-form"/></svg></span>
+          <p class="lbl">04</p>
+          <h3>Enquiry or booking form</h3>
+          <p>Quote requests land straight in your inbox. Or link your existing booking system if you already use one.</p>
+        </div>
+        <div class="bcard reveal">
+          <span class="bicon"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+          <p class="lbl">05</p>
+          <h3>Basic local SEO</h3>
+          <p>Page titles, descriptions, your town and service areas, and business details marked up so Google understands who you are and where you work.</p>
+        </div>
+        <div class="bcard wide full reveal">
+          <span class="bicon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
+          <div>
+            <p class="lbl">06</p>
+            <h3>Domain and setup sorted</h3>
+            <p>I connect your existing domain or help you register one in your name. SSL included, so it shows the padlock.</p>
+          </div>
+          <div class="mini" aria-hidden="true"><span>Your domain</span><span>In your name</span><span>SSL padlock</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ How it works ============ -->
+  <section id="how" aria-labelledby="how-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <h2 class="h2" id="how-title">How it works.</h2>
+        <p class="sub">Three steps. About an hour of your time in total.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-copy reveal">
+            <p class="eyebrow"><small>Step 1 of 3</small> Call</p>
+            <h3 class="h3">A free 30-minute call</h3>
+            <div class="rule"></div>
+            <p>We talk about your business, your customers and what you want the phone to do. I'll ask for a few photos and your list of services.</p>
+            <span class="when"><svg aria-hidden="true"><use href="#i-clock"/></svg>Day 0</span>
+          </div>
+          <div class="step-visual reveal" aria-hidden="true">
+            <div class="ui">
+              <div class="ui-head"><span>Free call with William</span><small>30 min</small></div>
+              <div class="slots"><span>09:30</span><span class="on">11:00</span><span>13:30</span><span>15:00</span><span>16:30</span><span>18:00</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step flip">
+          <div class="step-copy reveal">
+            <p class="eyebrow"><small>Step 2 of 3</small> Preview</p>
+            <h3 class="h3">See your homepage</h3>
+            <div class="rule"></div>
+            <p>I build your homepage and send you a private preview link. If you like it, pay the £250 deposit. If not, you owe nothing.</p>
+            <span class="when"><svg aria-hidden="true"><use href="#i-clock"/></svg>Within 24 hours of the call</span>
+          </div>
+          <div class="step-visual reveal" aria-hidden="true">
+            <div class="ui">
+              <div class="ui-head"><span>Your homepage preview</span><span class="status">Ready to review</span></div>
+              <div class="url"><svg><use href="#i-lock"/></svg>preview link, just for you</div>
+              <div class="preview-lines"><i></i><i></i><i></i></div>
+              <div class="ui-actions"><span>Ask for changes</span><span class="go">Looks good</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-copy reveal">
+            <p class="eyebrow"><small>Step 3 of 3</small> Live</p>
+            <h3 class="h3">Go live</h3>
+            <div class="rule"></div>
+            <p>I finish the site, make your changes, tune up your Google profile and put it live on your domain. You pay the balance on go-live.</p>
+            <span class="when"><svg aria-hidden="true"><use href="#i-clock"/></svg>Within 48 hours of the deposit</span>
+          </div>
+          <div class="step-visual reveal" aria-hidden="true">
+            <div class="ui">
+              <div class="ui-head"><span>Go-live checklist</span><span class="status">Live</span></div>
+              <div style="margin-top:8px">
+                <div class="ui-row"><span class="dot"><svg><use href="#i-check"/></svg></span><b>Website on your domain</b></div>
+                <div class="ui-row"><span class="dot"><svg><use href="#i-check"/></svg></span><b>Google profile tuned up</b></div>
+                <div class="ui-row"><span class="dot"><svg><use href="#i-check"/></svg></span><b>Call and WhatsApp buttons</b></div>
+                <div class="ui-row"><span class="dot"><svg><use href="#i-check"/></svg></span><b>Enquiry form to your inbox</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Pricing ============ -->
+  <section id="pricing" aria-labelledby="pricing-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <h2 class="h2" id="pricing-title">One price. <span class="accent">No surprises.</span></h2>
+        <p class="sub">Pay nothing until you have seen your homepage.</p>
+      </div>
+      <div class="price-grid">
+        <div class="card price-card reveal">
+          <span class="tag">Founding-client price</span>
+          <h3>Website Sprint</h3>
+          <div class="price-row">
+            <span class="price">£495</span>
+            <span class="was">£995</span>
+          </div>
+          <p class="price-sub">One-off. No contract, no monthly fee required.</p>
+          <div class="price-split">
+            <div><span>Deposit, after you approve the preview</span><span>£250</span></div>
+            <div><span>Balance, when the site goes live</span><span>£245</span></div>
+          </div>
+          <ul class="ticks">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Mobile website, up to 5 sections or pages</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Google Business Profile tune-up</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Click-to-call and WhatsApp buttons</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Enquiry or booking form</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Basic local SEO</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Two rounds of changes before launch</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Live in 48 hours or your deposit back</span></li>
+          </ul>
+          <a class="btn btn-glass" href="https://calendly.com/alteranatedaiwik/30min">Book a free 30-min call <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p class="deposit-link" data-needs="https://www.paypal.com/ncp/payment/7HANWD6VEUY4Y" hidden>Already approved your preview? <a href="https://www.paypal.com/ncp/payment/7HANWD6VEUY4Y">Pay your £250 deposit</a></p>
+        </div>
+
+        <div class="side">
+          <div class="card addon reveal">
+            <h3>Hosting and edits</h3>
+            <div class="price-row">
+              <span class="price">£49</span>
+              <span class="price-sub">per month, optional</span>
+            </div>
+            <p>I host the site, keep it secure and backed up, and make your small changes: new prices, opening hours, photos, holiday notices. Send a message, it's done.</p>
+            <p>Cancel any time with a month's notice. If you'd rather host it yourself, I'll hand over everything for free.</p>
+          </div>
+          <div class="card honest reveal">
+            <h3>Why £495?</h3>
+            <p>Plainspoke Studio is a new studio. I'm taking on a small number of founding clients at half price while I build a portfolio. In return, I'll ask for honest feedback and, if you're happy, a Google review. The price goes up after that.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Design pack ============ -->
+  <section id="design-pack" aria-labelledby="pack-title" style="padding-top:0">
+    <div class="wrap pack-grid">
+      <div class="pack-intro reveal">
+        <p class="eyebrow"><small>Festive graphics</small> Delivered in 24 hours</p>
+        <h2 class="h2" id="pack-title">Christmas &amp; New Year <span class="accent">design pack.</span></h2>
+        <p class="sub">Already happy with your website? Get your festive graphics sorted in one go instead. Designed for your business, with your name, colours and prices, ready to post, print and pin up.</p>
+        <div class="price-row">
+          <span class="price">£149</span>
+          <span class="price-sub">one-off, paid upfront</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-glass" href="https://www.paypal.com/ncp/payment/CWATYA36MX8TQ" data-fallback="https://calendly.com/alteranatedaiwik/30min">Order the design pack <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-clear" href="mailto:alteranatedaiwik@gmail.com?subject=Christmas%20design%20pack" data-needs="alteranatedaiwik@gmail.com" hidden>Ask a question</a>
+        </div>
+        <p class="note">24 hours starts once I have your logo, prices and holiday opening hours. One round of changes included.</p>
+      </div>
+      <ol class="card pack-list reveal">
+        <li><h3>Festive opening-hours graphic</h3><p>Christmas and New Year hours, sized for Instagram, Facebook and your Google profile.</p></li>
+        <li><h3>Christmas or NYE menu or price list</h3><p>Print-ready and phone-friendly versions, laid out to be read at a glance.</p></li>
+        <li><h3>5 Instagram post and story templates</h3><p>Offers, gift vouchers, last booking dates and thank-yous. Edit the text yourself whenever you need to.</p></li>
+        <li><h3>A5 flyer</h3><p>Print-ready PDF for the counter, the van or the letterbox drop.</p></li>
+        <li><h3>January promo graphic</h3><p>A ready-made push for the quiet weeks after New Year.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" aria-labelledby="faq-title" style="padding-top:0; padding-bottom:40px">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <h2 class="h2" id="faq-title">Questions.</h2>
+        <p class="sub">What you get, what it costs, and what happens after.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary><span class="pm" aria-hidden="true"></span>Who owns the website?</summary>
+          <div class="answer"><p>You do. Once the balance is paid, the site, the words, the design and the domain are yours. If you ever leave, I'll send you every file and help you move it. No exit fee.</p></div>
+        </details>
+        <details>
+          <summary><span class="pm" aria-hidden="true"></span>Do I have to pay £49 a month for hosting?</summary>
+          <div class="answer"><p>No. It's optional. The £49 plan covers hosting, security, backups and small edits each month. If you'd rather not, I'll set the site up on free hosting in your own account and hand you the keys. You'd then make changes yourself or pay for them as one-offs.</p></div>
+        </details>
+        <details>
+          <summary><span class="pm" aria-hidden="true"></span>What about my domain name?</summary>
+          <div class="answer"><p>If you already have one, I'll connect it. If not, I'll help you register one in your name, usually around £10 to £15 a year, paid directly to the registrar. I never hold your domain in my name.</p></div>
+        </details>
+        <details>
+          <summary><span class="pm" aria-hidden="true"></span>Can I make changes?</summary>
+          <div class="answer"><p>Yes. Two rounds of changes are included before launch: wording, photos, colours, order of sections. After launch, small edits are included in the £49 plan, or I'll quote for one-off changes up front.</p></div>
+        </details>
+        <details>
+          <summary><span class="pm" aria-hidden="true"></span>What do you need from me?</summary>
+          <div class="answer">
+            <p>The 30-minute call, plus:</p>
+            <ul>
+              <li>Your logo, if you have one (if not, I'll set your name in a clean typeface)</li>
+              <li>5 to 10 photos of your work, premises or team. Phone photos are fine.</li>
+              <li>Your services, rough prices and the areas you cover</li>
+              <li>Phone number, WhatsApp number, email and opening hours</li>
+              <li>Manager access to your Google Business Profile (I'll show you how; it takes two minutes)</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="pm" aria-hidden="true"></span>How can it be done in 48 hours?</summary>
+          <div class="answer"><p>Because the scope is fixed and focused: a clear, fast site for a local business, not a bespoke web app. I've cut out the weeks of meetings that usually slow these projects down. The 48 hours starts when I have your deposit and the details above.</p></div>
+        </details>
+        <details>
+          <summary><span class="pm" aria-hidden="true"></span>What if I don't like the preview?</summary>
+          <div class="answer"><p>Then you don't pay anything. Tell me what's off and I'll have another go, or we part as friends. You never pay for a homepage you haven't seen.</p></div>
+        </details>
+        <details>
+          <summary><span class="pm" aria-hidden="true"></span>What if it isn't live in 48 hours?</summary>
+          <div class="answer"><p>You get your £250 deposit back, and I still finish the site. The only exception is if I'm waiting on something from you, like photos or Google access. I'll tell you straight away if that happens.</p></div>
+        </details>
+        <details>
+          <summary><span class="pm" aria-hidden="true"></span>How do enquiries reach me?</summary>
+          <div class="answer"><p>Form submissions go straight to your email. Calls and WhatsApps come to your phone as normal. If you use a booking tool already (Fresha, Booksy, Calendly and so on), I'll link it in.</p></div>
+        </details>
+        <details>
+          <summary><span class="pm" aria-hidden="true"></span>What format is the design pack in?</summary>
+          <div class="answer"><p>You get PNG files sized for each platform and print-ready PDFs for the menu and flyer. The Instagram templates come as editable templates, so you can change dates and offers yourself without a designer.</p></div>
+        </details>
+      </div>
+
+      <a class="card book reveal" href="https://calendly.com/alteranatedaiwik/30min">
+        <span class="tile"><svg aria-hidden="true"><use href="#i-cal"/></svg></span>
+        <span>
+          <h3>Book a free 30-minute call</h3>
+          <p>Talk your business through with William. Pick a time that suits you.</p>
+        </span>
+        <span class="go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ Note from William ============ -->
+  <div class="about">
+    <div class="wrap">
+      <div class="card about-card reveal">
+        <div class="about-top">
+          <span class="avatar" aria-hidden="true">W</span>
+          <div>
+            <h2>Who you'll be dealing with</h2>
+            <p class="who">William, Plainspoke Studio</p>
+          </div>
+        </div>
+        <p class="body">Hi, I'm William. I run Plainspoke Studio, and I'm a graphic designer as well as a web builder, so the words, the look and the code all come from one person. You'll deal with me directly, from the first call to go-live, and you'll have my email and phone number for anything after. No account managers, no call centre.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Final CTA ============ -->
+  <section class="final" aria-labelledby="final-title">
+    <div class="clouds" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
+    <div class="wrap reveal" style="position:relative; z-index:1">
+      <h2 id="final-title">Want to see your new homepage?</h2>
+      <p class="sub">Book a free 30-minute call. I'll build your homepage preview straight after, and you decide whether it goes live.</p>
+      <div class="hero-actions">
+        <a class="btn btn-glass" href="https://calendly.com/alteranatedaiwik/30min">Book a free 30-min call <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-clear" href="mailto:alteranatedaiwik@gmail.com?subject=Website%20Sprint" data-needs="alteranatedaiwik@gmail.com" hidden>Email instead</a>
+      </div>
+      <p class="tiny">No contract. You only pay once you've seen your homepage.</p>
+    </div>
+    <div class="horizon" aria-hidden="true">
+      <svg viewBox="0 0 1440 280" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C8F5"/><stop offset="1" stop-color="#8DB4EE"/></linearGradient>
+          <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F9BE6"/><stop offset="1" stop-color="#5A86DA"/></linearGradient>
+          <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E68CF"/><stop offset="1" stop-color="#2447C4"/></linearGradient>
+          <linearGradient id="h4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22399B"/><stop offset="1" stop-color="#16265E"/></linearGradient>
+        </defs>
+        <path d="M0 150 C 160 110 300 120 440 140 S 760 90 920 118 S 1240 150 1440 112 V280 H0z" fill="url(#h1)"/>
+        <path d="M0 190 C 180 150 340 168 520 182 S 860 140 1040 160 S 1300 196 1440 170 V280 H0z" fill="url(#h2)"/>
+        <path d="M0 226 C 200 196 420 214 600 224 S 960 194 1160 210 S 1360 232 1440 220 V280 H0z" fill="url(#h3)"/>
+        <path d="M0 258 C 240 240 480 250 720 256 S 1200 242 1440 252 V280 H0z" fill="url(#h4)"/>
+      </svg>
+    </div>
+  </section>
+
+  </main>
+
+<!-- ============ Footer ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top" aria-label="Plainspoke Studio, home">
+          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2447C4"/><path d="M9 10.5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-8l-4.5 3.5v-3.5H9a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z" fill="#fff"/></svg>
+          Plainspoke Studio
+        </a>
+        <p class="foot-blurb">Websites and graphic design for UK local businesses.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Website Sprint</h4>
+          <a href="#included">What you get</a>
+          <a href="#how">How it works</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div>
+          <h4>Design</h4>
+          <a href="#design-pack">Christmas &amp; New Year pack</a>
+          <a href="#faq">Questions</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="https://calendly.com/alteranatedaiwik/30min">Book a free call</a>
+          <a href="mailto:alteranatedaiwik@gmail.com" data-needs="alteranatedaiwik@gmail.com" hidden>alteranatedaiwik@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Plainspoke Studio</span>
+      <span>Plain words, fast websites.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Placeholders: show payment/email links only once their {{...}} value has been replaced.
+  (function () {
+    var unset = function (v) { return !v || v.indexOf('{{') !== -1; };
+    document.querySelectorAll('[data-needs]').forEach(function (el) {
+      if (!unset(el.getAttribute('data-needs'))) el.hidden = false;
+    });
+    document.querySelectorAll('a[data-fallback]').forEach(function (a) {
+      if (unset(a.getAttribute('href'))) a.setAttribute('href', a.getAttribute('data-fallback'));
+    });
+  })();
+
+  // Gentle reveal on scroll.
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('js');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
